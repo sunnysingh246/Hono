@@ -1,7 +1,6 @@
 import { Hono } from "hono";
 import { v4 as uuidv4 } from "uuid";
-import { stream, streamText, streamSSE } from 'hono/streaming'
-import { UnsupportedPathError } from "hono/router";
+import { streamText } from 'hono/streaming'
 
 let videos = []
 
@@ -27,7 +26,7 @@ app.post('/video', async (c) => {
 })
 
 
-//REad all the data(Using stream)
+//Read all the data(Using stream)
 
 app.get('/videos', (c) => {
     return streamText(c, async (stream) => {
@@ -41,10 +40,10 @@ app.get('/videos', (c) => {
 //Read by id
 
 app.get('/video/:id', (c) => {
-    c.req.param()
+    const { id } = c.req.param()
     const video = videos.find((video) => video.id === id)
     if (!video) {
-        return c.json(({ message: "Video not found" }, 404))
+        return c.json({ message: "Video not found" }, 404)
     }
     return c.json(video)
 })
@@ -54,7 +53,7 @@ app.put('/video/:id', async (c) => {
     const { id } = c.req.param()
     const index = videos.findIndex((video) => video.id === id)
     if (index === -1) {
-        return c.json(({ message: "Video not found" }, 404))
+        return c.json({ message: "Video not found" }, 404)
     }
 
     const { videoName, channelName, duration } = await c.req.json()
