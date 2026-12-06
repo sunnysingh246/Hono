@@ -1,10 +1,11 @@
 {
   "name": "HONO",
   "scripts": {
-    "dev": "bun run --hot src/learn.js"
+    "dev": "bun run --hot src/index.ts"
   },
   "dependencies": {
     "hono": "^4.13.16",
+    "mongoose": "^9.13.2",
     "uuid": "^14.0.3"
   },
   "devDependencies": {
